@@ -1,59 +1,138 @@
-## Title of the Project
-Small description about the project like one below
-The integration of a chatbot within a hostel booking system, aimed at streamlining the reservation process for students and improving the overall user experience.
+# SentinelAI — Enterprise AI Security & Governance Gateway
 
-## About
-<!--Detailed Description about the project-->
-Tailored Chatbot for Hostel Booking System is a project designed to integrate a chatbot that leverages advanced natural language processing techniques to understand and respond to user queries to the hostel booking system. Traditional hostel booking processes are often time-consuming and involve manual searches and extensive communication with hostel staff. This project seeks to overcome these challenges by creating an easy-to-use chatbot interface that assists students in addressing inquiries.
+SentinelAI is a full-stack AI gateway that sits between your users/applications and LLM providers (**OpenAI**, **Google Gemini**, **Anthropic Claude**, and **NVIDIA**). It enforces prompt threat scanning, organization policies, semantic memory caching, outbound response validation, and audit logging.
 
-## Features
-<!--List the features of the project as shown below-->
-- Implements advance neural network method.
-- A framework based application for deployment purpose.
-- High scalability.
-- Less time complexity.
-- A specific scope of Chatbot response model, using json data format.
+---
 
-## Requirements
-<!--List the requirements of the project as shown below-->
-* Operating System: Requires a 64-bit OS (Windows 10 or Ubuntu) for compatibility with deep learning frameworks.
-* Development Environment: Python 3.6 or later is necessary for coding the sign language detection system.
-* Deep Learning Frameworks: TensorFlow for model training, MediaPipe for hand gesture recognition.
-* Image Processing Libraries: OpenCV is essential for efficient image processing and real-time hand gesture recognition.
-* Version Control: Implementation of Git for collaborative development and effective code management.
-* IDE: Use of VSCode as the Integrated Development Environment for coding, debugging, and version control integration.
-* Additional Dependencies: Includes scikit-learn, TensorFlow (versions 2.4.1), TensorFlow GPU, OpenCV, and Mediapipe for deep learning tasks.
+## Project Structure
 
-## System Architecture
-<!--Embed the system architecture diagram as shown below-->
+```text
+SENTINEL-AI/
+├── Start-SentinelAI.bat        # One-click Windows launcher
+├── Start-SentinelAI.ps1        # Startup automation (env, migrations, seed, servers)
+├── sentinelai.ico              # Custom application icon
+├── Backend/
+│   ├── requirements.txt        # Python dependencies
+│   └── sentinelai/
+│       ├── .env.example        # Backend environment template (API key placeholders)
+│       ├── manage.py
+│       ├── accounts/           # Custom User model & SimpleJWT auth
+│       ├── organizations/      # Organizations & Policy rules
+│       ├── applications/       # Registered LLM apps & Fernet-encrypted API keys
+│       ├── ai_gateway/         # Shared GatewayService, semantic cache, ThreatRule, LLMClient
+│       ├── dashboard/          # Manager/Admin analytics API
+│       └── user_portal/        # AI Assistants chat, saved responses, documents
+└── Frontend/
+    ├── .env.example            # Frontend API base URL template
+    ├── package.json
+    └── src/
+        ├── context/            # AuthContext, ToastContext, DemoDataContext
+        ├── services/api.js     # Centralized Axios client with JWT refresh
+        ├── components/         # Sidebar, Navbar, ProtectedRoute, Icons, Toast, Markdown
+        └── pages/              # Dashboard, Organizations, Applications, Memory, GatewayTester, Logs, Chat, Docs, Profile
+```
 
-![Screenshot 2023-11-25 133637](https://github.com/<<yourusername>>/Hand-Gesture-Recognition-System/assets/75235455/a60c11f3-0a11-47fb-ac89-755d5f45c995)
+---
 
+## Method 1: One-Click Launch (Recommended on Windows)
 
-## Output
+1. **Clone the repository:**
+   ```powershell
+   git clone https://github.com/resh1612/SENTINEL-AI.git
+   cd SENTINEL-AI
+   ```
 
-<!--Embed the Output picture at respective places as shown below as shown below-->
-#### Output1 - Name of the output
+2. **Double-click `Start-SentinelAI.bat`** (or run `.\Start-SentinelAI.bat` in PowerShell).
+   This automatically:
+   - Creates `Backend/sentinelai/.env` with a fresh `SECRET_KEY`, `FERNET_ENCRYPTION_KEY`, and empty API key placeholders (if `.env` does not exist yet).
+   - Installs `Frontend/node_modules` if missing.
+   - Runs Django database migrations (`manage.py migrate`).
+   - Seeds initial sample logs and memory entries (`manage.py seed_memory`) if the database is empty.
+   - Starts the Django backend (`http://localhost:8000`) and Vite frontend (`http://localhost:5173`).
+   - Opens `http://localhost:5173/` in your browser.
 
-![Screenshot 2023-11-25 134037](https://github.com/<<yourusername>>/Hand-Gesture-Recognition-System/assets/75235455/8c2b6b5c-5ed2-4ec4-b18e-5b6625402c16)
+3. **Add your LLM API key (optional, for live AI responses):**
+   - Either paste your key into `Backend/sentinelai/.env` (`GEMINI_API_KEY=...`, `OPENAI_API_KEY=...`, `ANTHROPIC_API_KEY=...`, or `NVIDIA_API_KEY=...`) and restart the backend, **or**
+   - Sign in as an Admin and register your provider + API key under **AI Applications** in the UI.
+   - *(Without a live key, the gateway safely returns simulated mock responses for testing.)*
 
-#### Output2 - Name of the output
-![Screenshot 2023-11-25 134253](https://github.com/<<yourusername>>/Hand-Gesture-Recognition-System/assets/75235455/5e05c981-05ca-4aaa-aea2-d918dcf25cb7)
+---
 
-Detection Accuracy: 96.7%
-Note: These metrics can be customized based on your actual performance evaluations.
+## Method 2: Manual Setup & Run
 
+### 1. Backend (Django + DRF)
 
-## Results and Impact
-<!--Give the results and impact as shown below-->
-The Sign Language Detection System enhances accessibility for individuals with hearing and speech impairments, providing a valuable tool for inclusive communication. The project's integration of computer vision and deep learning showcases its potential for intuitive and interactive human-computer interaction.
+```powershell
+cd Backend/sentinelai
 
-This project serves as a foundation for future developments in assistive technologies and contributes to creating a more inclusive and accessible digital environment.
+# Create and activate a virtual environment (optional if already present)
+python -m venv env
+.\env\Scripts\Activate.ps1
 
-## Articles published / References
-1. N. S. Gupta, S. K. Rout, S. Barik, R. R. Kalangi, and B. Swampa, “Enhancing Heart Disease Prediction Accuracy Through Hybrid Machine Learning Methods ”, EAI Endorsed Trans IoT, vol. 10, Mar. 2024.
-2. A. A. BIN ZAINUDDIN, “Enhancing IoT Security: A Synergy of Machine Learning, Artificial Intelligence, and Blockchain”, Data Science Insights, vol. 2, no. 1, Feb. 2024.
+# Install dependencies
+pip install -r ..\requirements.txt
 
+# Configure environment variables
+Copy-Item .env.example .env
+# Generate a Fernet key and paste it into FERNET_ENCRYPTION_KEY in .env:
+python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
 
+# Run migrations and seed sample data
+python manage.py migrate
+python manage.py seed_memory
 
+# Start the backend server
+python manage.py runserver 8000
+```
 
+### 2. Frontend (React + Vite)
+
+Open a second terminal:
+
+```powershell
+cd Frontend
+
+# Install dependencies
+npm install
+
+# (Optional) Configure API base URL
+Copy-Item .env.example .env
+
+# Start the frontend dev server
+npm run dev -- --port 5173
+```
+
+Open **http://localhost:5173/** in your browser.
+
+---
+
+## Verification Commands (Tests, Lint & Build)
+
+- **Backend tests** (63 tests, mocked LLM providers — no external API keys required):
+  ```powershell
+  cd Backend/sentinelai
+  python manage.py test
+  ```
+- **Frontend lint & production build**:
+  ```powershell
+  cd Frontend
+  npm run lint
+  npm run build
+  ```
+
+---
+
+## Navigation Guide
+
+### Governance (Admin & Manager)
+- **Dashboard (`/dashboard`)**: Request totals, blocked threats, cache hit rate, cost savings, daily traffic, and provider usage.
+- **Policies & Configs (`/organizations`)**: Organization security toggles, keyword/regex/length/PII policies, user assignment, and configurable `ThreatRule` management.
+- **AI Applications (`/applications`)**: Register LLM providers and rotate Fernet-encrypted API keys.
+- **Enterprise Memory (`/memory`)**: Inspect, verify, search, and seed semantic cache entries.
+- **Gateway Tester (`/gateway`)**: Test prompts directly against the security pipeline with a live audit terminal.
+- **Audit Logs (`/logs`)**: Filter by action, source (`LLM` vs `Cache`), or risk score, export CSV, and inspect decision traces.
+
+### Workspace (All Authenticated Users)
+- **AI Assistants (`/chat`)**: Domain-scoped assistants (`General`, `Finance`, `Legal`, `HR`, `Support`, `Technical`) with real-time **Inspection Log**.
+- **Doc Generator (`/document-generator`)** & **My Documents (`/documents`)**: Generate templates, upload `.pdf`/`.docx`/`.txt`, and run AI document actions.
+- **Saved Responses (`/saved-responses`)** & **Profile Settings (`/profile-settings`)**: Manage bookmarked replies, account details, and personal usage metrics.
