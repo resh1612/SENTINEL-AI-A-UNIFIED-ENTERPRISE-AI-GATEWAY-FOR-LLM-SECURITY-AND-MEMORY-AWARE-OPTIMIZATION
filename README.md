@@ -1,183 +1,131 @@
-# SENTINEL-AI — Unified Enterprise AI Gateway for LLM Security & Memory-Aware Optimization
 
-SentinelAI is a full-stack enterprise AI gateway that sits between your users/applications and LLM providers (**OpenAI**, **Google Gemini**, **Anthropic Claude**, and **NVIDIA**). It enforces prompt threat scanning, organization policies, semantic memory caching, outbound response validation, and audit logging.
+# Sentinel AI: A Unified Enterprise AI Gateway for LLM Security and Memory-Aware Optimization
 
----
+Sentinel AI is an enterprise AI gateway designed to secure Large Language Model (LLM) interactions, enforce organizational policies, and optimize API usage through verified semantic caching.
 
-## Tech Stack
+## About
 
-- **Backend:** Django 6, Django REST Framework, SimpleJWT, FastEmbed + NumPy (semantic embeddings), Cryptography (Fernet API key encryption), SQLite (default) / PostgreSQL (`psycopg2-binary`)
-- **Frontend:** React 19, Vite 8, React Router 7, Axios, Oxlint
+Sentinel AI is designed to address security, governance, and operational efficiency challenges associated with enterprise LLM applications.
 
----
+Traditional LLM integrations expose organizations to risks such as prompt injection, jailbreak attacks, sensitive data leakage, unauthorized access, and redundant API requests.
 
-## Project Structure
+Sentinel AI acts as an intermediary between enterprise applications and LLM providers. It integrates threat detection, policy enforcement, response validation, enterprise memory, and centralized monitoring within a single gateway.
 
-```text
-SENTINEL-AI-A-UNIFIED-ENTERPRISE-AI-GATEWAY-FOR-LLM-SECURITY-AND-MEMORY-AWARE-OPTIMIZATION/
-├── Start-SentinelAI.bat        # One-click Windows launcher
-├── Start-SentinelAI.ps1        # Startup automation (env, migrations, seed, servers)
-├── sentinelai.ico              # Custom application icon
-├── algorithms.md               # Algorithms and scoring reference
-├── implementation_plan.md      # Architecture & implementation plan
-├── LICENSE.txt                 # GNU GPL v3.0 license
-├── Backend/
-│   ├── requirements.txt        # Python dependencies
-│   └── sentinelai/
-│       ├── .env.example        # Backend environment template (API key placeholders)
-│       ├── manage.py
-│       ├── sample_memory_data.json
-│       ├── sentinelai/         # Django settings, ASGI/WSGI, root URL routing
-│       ├── accounts/           # Custom User model & SimpleJWT auth
-│       ├── organizations/      # Organizations & Policy rules
-│       ├── applications/       # Registered LLM apps & Fernet-encrypted API keys
-│       ├── ai_gateway/         # GatewayService, semantic cache, ThreatRule, CSP/heuristics, LLMClient
-│       ├── dashboard/          # Manager/Admin analytics API
-│       └── user_portal/        # AI Assistants chat, saved responses, documents
-└── Frontend/
-    ├── .env.example            # Frontend API base URL template
-    ├── package.json
-    └── src/
-        ├── context/            # AuthContext, ToastContext, DemoDataContext
-        ├── services/api.js     # Centralized Axios client with JWT refresh
-        ├── components/         # Sidebar, Navbar, ProtectedRoute, Icons, Toast, Markdown
-        └── pages/              # Dashboard, Organizations, Applications, Memory, GatewayTester, Logs, Chat, Docs, Profile
-```
+The system also uses semantic similarity to identify reusable responses, reducing unnecessary LLM API calls while maintaining security, relevance, and cache freshness.
 
----
+## Features
 
-## Method 1: One-Click Launch (Recommended on Windows)
+- Prompt injection and jailbreak detection.
+- Sensitive data leakage prevention.
+- Organization-based access control.
+- JWT-based user authentication.
+- Configurable security policies and threat rules.
+- Semantic caching and enterprise memory management.
+- Multi-provider LLM integration.
+- AI-generated response validation.
+- Encrypted API key storage.
+- Real-time dashboard analytics and audit logs.
+- Dedicated AI assistants for different enterprise domains.
+- Document generation and saved response management.
+- Constraint satisfaction, heuristic search, and forward chaining algorithms.
 
-1. **Clone the repository:**
-   ```powershell
-   git clone https://github.com/resh1612/SENTINEL-AI-A-UNIFIED-ENTERPRISE-AI-GATEWAY-FOR-LLM-SECURITY-AND-MEMORY-AWARE-OPTIMIZATION.git
-   cd SENTINEL-AI-A-UNIFIED-ENTERPRISE-AI-GATEWAY-FOR-LLM-SECURITY-AND-MEMORY-AWARE-OPTIMIZATION
-   ```
+## Requirements
 
-2. **Double-click `Start-SentinelAI.bat`** (or run `.\Start-SentinelAI.bat` in PowerShell).
-   This automatically:
-   - Creates `Backend/sentinelai/.env` with a fresh `SECRET_KEY`, `FERNET_ENCRYPTION_KEY`, and empty API key placeholders (if `.env` does not exist yet).
-   - Installs `Frontend/node_modules` if missing.
-   - Runs Django database migrations (`manage.py migrate`).
-   - Seeds initial sample logs and memory entries (`manage.py seed_memory`) if no users exist yet.
-   - Starts the Django backend (`http://localhost:8000`) and Vite frontend (`http://localhost:5173`).
-   - Opens `http://localhost:5173/` in your browser.
+- **Operating System:** Windows, Linux, or macOS.
+- **Programming Language:** Python and JavaScript.
+- **Backend Framework:** Django and Django REST Framework.
+- **Frontend Framework:** React.js with Vite.
+- **Database:** SQLite or a configured relational database supported by Django.
+- **Authentication:** JSON Web Tokens (JWT).
+- **Machine Learning and NLP:** NumPy, semantic embeddings, cosine similarity, and optional FastEmbed.
+- **LLM Providers:** Google Gemini, OpenAI, Anthropic Claude, and NVIDIA.
+- **Security:** Fernet encryption and role-based access control.
+- **Development Environment:** Visual Studio Code.
+- **Version Control:** Git and GitHub.
+- **Additional Requirements:** Node.js, npm, pip, and configured environment variables.
 
-3. **Set an Admin password (if seeded automatically):**
-   - `manage.py seed_memory` creates `admin@sentinelai.com` with a random password unless `SEED_ADMIN_PASSWORD` is set in `Backend/sentinelai/.env`.
-   - To set or reset it manually:
-     ```powershell
-     cd Backend/sentinelai
-     python manage.py changepassword admin@sentinelai.com
-     ```
+## System Architecture
 
-4. **Add your LLM API key (optional, for live AI responses):**
-   - Either paste your key into `Backend/sentinelai/.env` (`GEMINI_API_KEY=...`, `OPENAI_API_KEY=...`, `ANTHROPIC_API_KEY=...`, or `NVIDIA_API_KEY=...`) and restart the backend, **or**
-   - Sign in as an Admin and register your provider + API key under **AI Applications** in the UI.
-   - *(Without a live key, the gateway safely returns simulated mock responses for testing.)*
+![System Architecture](docs/images/system_architecture.png)
 
----
+The system architecture consists of the following components:
 
-## Method 2: Manual Setup & Run
+1. User interface and authentication.
+2. Enterprise AI gateway.
+3. Threat detection and policy enforcement.
+4. Constraint-based decision engine.
+5. Enterprise memory and semantic caching.
+6. LLM provider integration.
+7. Response validation.
+8. Audit logging and dashboard analytics.
 
-### 1. Backend (Django + DRF)
+## Output
 
-```powershell
-cd Backend/sentinelai
+#### Output 1 - User Authentication
 
-# Create and activate a virtual environment (optional if already present)
-python -m venv env
-.\env\Scripts\Activate.ps1
+![Login Page](docs/images/login.png)
 
-# Install dependencies
-pip install -r ..\requirements.txt
+#### Output 2 - Admin Dashboard Analytics
 
-# Configure environment variables
-Copy-Item .env.example .env
-# Generate a Fernet key and paste it into FERNET_ENCRYPTION_KEY in .env:
-python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
-# (Optional) Set SEED_ADMIN_PASSWORD in .env before seeding so you can log in as admin@sentinelai.com
+![Admin Dashboard](docs/images/dashboard.png)
 
-# Run migrations and seed sample data
-python manage.py migrate
-python manage.py seed_memory
+#### Output 3 - Prompt Injection and Jailbreak Detection
 
-# Start the backend server
-python manage.py runserver 8000
-```
+![Threat Detection](docs/images/threat_detection.png)
 
-### 2. Frontend (React + Vite)
+#### Output 4 - Audit Logs and Request Monitoring
 
-Open a second terminal:
+![Audit Logs](docs/images/audit_logs.png)
 
-```powershell
-cd Frontend
+#### Output 5 - Automated Test Execution
 
-# Install dependencies
-npm install
+![Test Results](docs/images/test_results.png)
 
-# (Optional) Configure API base URL
-Copy-Item .env.example .env
+### Testing and Performance Metrics
 
-# Start the frontend dev server
-npm run dev -- --port 5173
-```
+| Metric | Result |
+|---|---|
+| Total Automated Test Cases | 64 |
+| Passed Test Cases | 64 |
+| Failed Test Cases | 0 |
+| Test Success Rate | 100% |
+| Test Execution Time | 164.109 seconds |
+| Total Gateway Requests | 49 |
+| Allowed Requests | 23 |
+| Blocked Requests | 26 |
+| Threat-Based Blocks | 16 |
+| Policy-Based Blocks | 10 |
+| Cache Hit Rate | 16.33% |
+| LLM API Calls | 15 |
+| Total Tokens | 2,137 |
+| Estimated Cost Saved | $0.0278 |
 
-Open **http://localhost:5173/** in your browser.
+The automated tests used mocked LLM providers where applicable. The 100% test success rate represents functional test performance and does not indicate general threat detection accuracy.
 
----
+## Results and Impact
 
-## API Overview
+Sentinel AI demonstrates a unified approach to securing and optimizing enterprise LLM interactions.
 
-Base URL: `http://localhost:8000`
+The system successfully integrates authentication, threat detection, organizational policy enforcement, semantic caching, encrypted API key management, response validation, and request monitoring within a centralized platform.
 
-| Prefix | App | Purpose |
-| --- | --- | --- |
-| `/admin/` | Django Admin | Built-in admin panel |
-| `/api/auth/` | `accounts` | Registration, login, JWT token refresh, user profile |
-| `/api/organizations/` | `organizations` | Organization configuration and policy rules |
-| `/api/applications/` | `applications` | LLM provider apps and Fernet-encrypted API key management |
-| `/api/gateway/` | `ai_gateway` | Prompt gateway, `/logs/`, `/memory/`, and `/threat-rules/` |
-| `/api/dashboard/` | `dashboard` | Usage, threat, cache, and cost analytics |
-| `/api/portal/` | `user_portal` | Assistants chat, saved responses, and documents |
+All 64 automated backend test cases passed successfully with zero failures.
 
----
+The observed application workload demonstrates the gateway's ability to block suspicious requests, reuse cached responses, monitor API consumption, and track estimated operational savings.
 
-## Verification Commands (Tests, Lint & Build)
+This project serves as a foundation for future developments in enterprise AI security, responsible AI governance, adversarial threat detection, and cost-efficient LLM deployment.
 
-- **Backend tests** (74 tests, mocked LLM providers — no external API keys required):
-  ```powershell
-  cd Backend/sentinelai
-  python manage.py test
-  ```
-- **Frontend lint (`oxlint`) & production build**:
-  ```powershell
-  cd Frontend
-  npm run lint
-  npm run build
-  ```
+## Articles published / References
 
----
+1. P. Jaiswal et al., "Analysis of LLMs Against Prompt Injection and Jailbreak Attacks," arXiv:2602.22242, 2026.
 
-## Navigation Guide
+2. W. Hackett et al., "Bypassing LLM Guardrails: An Empirical Analysis of Evasion Attacks Against Prompt Injection and Jailbreak Detection Systems," arXiv:2504.11168, 2025.
 
-### Governance (Admin & Manager)
-- **Dashboard (`/dashboard`)**: Request totals, blocked threats, cache hit rate, cost savings, daily traffic, and provider usage.
-- **Policies & Configs (`/organizations`)**: Organization security toggles, keyword/regex/length/PII policies, user assignment, and configurable `ThreatRule` management.
-- **AI Applications (`/applications`)**: Register LLM providers and rotate Fernet-encrypted API keys.
-- **Enterprise Memory (`/memory`)**: Inspect, verify, search, and seed semantic cache entries.
-- **Gateway Tester (`/gateway`)**: Test prompts directly against the security pipeline with a live audit terminal.
-- **Audit Logs (`/logs`)**: Filter by action, source (`LLM` vs `Cache`), or risk score, export CSV, and inspect decision traces.
+3. S. Regmi and C. P. Pun, "GPT Semantic Cache: Reducing LLM Costs and Latency via Semantic Embedding Caching," arXiv:2411.05276, 2024.
 
-### Workspace (All Authenticated Users)
-- **AI Assistants (`/chat`)**: Domain-scoped assistants (`General`, `Finance`, `Legal`, `HR`, `Support`, `Technical`) with real-time **Inspection Log**.
-- **Doc Generator (`/document-generator`)** & **My Documents (`/documents`)**: Generate templates, upload `.pdf`/`.docx`/`.txt`, and run AI document actions.
-- **Saved Responses (`/saved-responses`)** & **Profile Settings (`/profile-settings`)**: Manage bookmarked replies, account details, and personal usage metrics.
+4. M. Afiffy et al., "Enhancing Adversarial Resilience in Semantic Caching for Secure Retrieval Augmented Generation Systems," Scientific Reports, 2026.
 
----
+5. Django Documentation: https://docs.djangoproject.com/
 
-## Additional Documentation & License
+6. React Documentation: https://react.dev/
 
-- [algorithms.md](algorithms.md) — Algorithms and optimization logic
-- [implementation_plan.md](implementation_plan.md) — Architecture and implementation plan
-- Licensed under the GNU General Public License v3.0 — see [LICENSE.txt](LICENSE.txt).
+7. Project Repository: https://github.com/resh1612/SENTINEL-AI
