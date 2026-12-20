@@ -46,7 +46,7 @@ The system also uses semantic similarity to identify reusable responses, reducin
 
 ## System Architecture
 
-![System Architecture](docs/images/system_architecture.png)
+![System Architecture](img/system-architecture.jpg)
 
 The system architecture consists of the following components:
 
@@ -63,23 +63,27 @@ The system architecture consists of the following components:
 
 #### Output 1 - User Authentication
 
-![Login Page](docs/images/login.png)
+![User authentication screen](img/Fig.%2010.1%20User%20authentication%20screen.jpeg)
 
-#### Output 2 - Admin Dashboard Analytics
+#### Output 2 - Governance Dashboard Analytics
 
-![Admin Dashboard](docs/images/dashboard.png)
+![Governance dashboard analytics](img/Fig.%2010.2%20Governance%20dashboard%20analytics.jpeg)
 
-#### Output 3 - Prompt Injection and Jailbreak Detection
+#### Output 3 - AI Assistant Blocks a Flagged Prompt (Risk Score 80)
 
-![Threat Detection](docs/images/threat_detection.png)
+![AI assistant blocks a flagged prompt](img/Fig.%2010.3%20AI%20assistant%20blocks%20a%20flagged%20prompt%20%28risk%20score%2080%29.jpeg)
 
-#### Output 4 - Audit Logs and Request Monitoring
+#### Output 4 - Request Monitoring and Audit Logs
 
-![Audit Logs](docs/images/audit_logs.png)
+![Request monitoring and audit logs](img/Fig.%2010.4%20Request%20monitoring%20and%20audit%20logs.jpeg)
 
-#### Output 5 - Automated Test Execution
+#### Output 5 - Successful AI Response
 
-![Test Results](docs/images/test_results.png)
+![Successful AI response](img/Fig.%2010.5%20Successful%20AI%20response.jpeg)
+
+#### Output 6 - Enterprise Memory / Cache Hit
+
+![Enterprise memory or cache hit](img/Fig.%2010.6%20Enterprise%20memory%20or%20cache%20hit.jpeg)
 
 ### Testing and Performance Metrics
 
@@ -128,5 +132,26 @@ This project serves as a foundation for future developments in enterprise AI sec
 
 6. React Documentation: https://react.dev/
 
-7. Project Repository: https://github.com/resh1612/SENTINEL-AI
+7. Project Repository: https://github.com/resh1612/SENTINEL-AI-A-UNIFIED-ENTERPRISE-AI-GATEWAY-FOR-LLM-SECURITY-AND-MEMORY-AWARE-OPTIMIZATION
+
+### Documentation (Frameworks & Modules Used)
+
+- **Backend (Python / Django)**
+  - [Django Documentation](https://docs.djangoproject.com/) — Web framework, ORM, migrations, and management commands
+  - [Django REST Framework](https://www.django-rest-framework.org/) — REST API views, serializers, routers, and permissions
+  - [SimpleJWT](https://django-rest-framework-simplejwt.readthedocs.io/) — JWT authentication and token refresh
+  - [Cryptography (Fernet)](https://cryptography.io/en/latest/fernet/) — Symmetric encryption for stored LLM API keys
+  - [FastEmbed](https://qdrant.github.io/fastembed/) & [NumPy](https://numpy.org/doc/) — Text embeddings and semantic similarity search
+  - [django-cors-headers](https://github.com/adamchainz/django-cors-headers) — Cross-origin resource sharing (CORS) headers
+  - [OpenAI Python SDK](https://github.com/openai/openai-python) — LLM client integration
+- **Frontend (JavaScript / React)**
+  - [React Documentation](https://react.dev/) — UI components, hooks, and context state management
+  - [Vite](https://vite.dev/guide/) — Development server and production build tool
+  - [React Router](https://reactrouter.com/) — Client-side routing and role-based route protection
+  - [Axios](https://axios-http.com/docs/intro) — HTTP client with JWT interceptors
+  - [Oxlint](https://oxc.rs/docs/guide/usage/linter.html) — Frontend linting
+- **Project Documentation**
+  - [algorithms.md](algorithms.md) — Threat scoring, CSP, heuristic search, and caching algorithms
+  - [implementation_plan.md](implementation_plan.md) — Architecture and implementation plan
+  - [LICENSE.txt](LICENSE.txt) — GNU General Public License v3.0
 
